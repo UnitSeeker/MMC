@@ -1,5 +1,7 @@
 import re
 import random
+import json
+from typing import Dict
 import numpy as np
 
 
@@ -248,3 +250,20 @@ def calculate_ins_level_acc(results: Dict):
     if ins_num == 0:
         return 0
     return acc / ins_num
+
+def save_json(file_path: str, data):
+    """Save data to JSON file"""
+    with open(file_path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+
+# Category mapping for different chart types
+CAT_SHORT2LONG = {
+    'Electronics': 'Electronics and Electrical Engineering',
+    'Physics': 'Physics and Astronomy',  
+    'Chemistry': 'Chemistry and Materials Science',
+    'Biology': 'Biology and Life Sciences',
+    'Mathematics': 'Mathematics and Statistics',
+    'Computer Science': 'Computer Science and Information Technology',
+    'Economics': 'Economics and Finance',
+    'Medical': 'Medical and Health Sciences'
+}
